@@ -173,7 +173,7 @@ begin
             select "炒写次数" sum,a flunk;
             if a=2 then
                 set a=0;
-			    iterate label_01;    -- 这里 iterate 要重置 loop 循环体,否则 列表中靠后的值会继承靠前的值的计数器。初始化计数器的值。
+	        iterate label_01;    -- 这里 iterate 要重置 loop 循环体,否则 列表中靠后的值会继承靠前的值的计数器。初始化计数器的值。
             end if;
 		until a>2
         end repeat;
