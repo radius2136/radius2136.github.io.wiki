@@ -65,7 +65,7 @@ begin
     set b = (select sum(s_score) from score where s_id=V2_s_id);
     if a>b then
         select s_name,s_birth from student where s_id=V1_s_id;
-	else
+    else
         select s_name,s_birth from student where s_id=V2_s_id;
     end if;
 end; //
