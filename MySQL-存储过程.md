@@ -89,15 +89,15 @@ begin
     declare a int default 0;
     set avg_score = (select round(avg(s_score),2) avg_score from score where s_id=V_s_id);
     if avg_score >= 60 then
-	    set en_score = (select s_score from score where s_id=V_s_id and c_id=(select c_id from course where c_name="英语"));
-	    if en_score >= 80 then
-	        while a < 2 do
-	            set a=a + 1;
-		        select concat_ws(' ',"奖励英语作业本",a) as prize;
-	        end while;
-	    else 
+        set en_score = (select s_score from score where s_id=V_s_id and c_id=(select c_id from course where c_name="英语"));
+	if en_score >= 80 then
+	    while a < 2 do
+	        set a=a + 1;
+		select concat_ws(' ',"奖励英语作业本",a) as prize;
+	    end while;
+	 else 
             select "英语未满80分" warn;
-	    end if;
+	 end if;
     else
         select "平均分未达60分" warm;
     end if;
@@ -166,7 +166,7 @@ begin
     fetch flunlk_sname into flunk;
         if flag = 1 then
             leave label_01;
-	    end if;
+        end if;
     select flunk;
         repeat
             set a=a+1;
@@ -175,7 +175,7 @@ begin
                 set a=0;
 	        iterate label_01;    -- 这里 iterate 要重置 loop 循环体,否则 列表中靠后的值会继承靠前的值的计数器。初始化计数器的值。
             end if;
-		until a>2
+	until a>2
         end repeat;
     end loop;
     close flunlk_sname;  -- 关闭游标
