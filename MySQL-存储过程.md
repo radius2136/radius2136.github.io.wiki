@@ -67,7 +67,7 @@ begin
         select s_name,s_birth from student where s_id=V1_s_id;
 	else
         select s_name,s_birth from student where s_id=V2_s_id;
-	end if;
+    end if;
 end; //
 delimiter ;
 
