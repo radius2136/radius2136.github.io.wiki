@@ -6,8 +6,8 @@ tar -xf mysql-5.7.20-linux-glibc2.12-x86_64.tar.gz -C /usr/local
 cd /usr/local
 ln -s  mysql-5.7.20-linux-glibc2.12-x86_64  mysql
 
-mkdir -p /data/mysql/mysql3308/{data,logs,tmp,var}
-chown -R mysql:mysql /data/mysql/mysql3308/
+mkdir -p /data/mysql/mysql3306/{data,logs,tmp,var}
+chown -R mysql:mysql /data/mysql/mysql3306/
 
 #初始化实例
 cd /usr/local/mysql
@@ -19,11 +19,11 @@ cp /etc/my.cnf  /data/mysql/mysql3308/
 echo PATH=$PATH:/usr/local/mysql/bin >>/etc/profile
 source /etc/profile
 
-mysqld --defaults-file=/data/mysql/mysql3308/my.cnf --user=mysql &
-mysqladmin -S /data/mysql/mysql3308/var/mysql.sock shutdown
+mysqld --defaults-file=/data/mysql/mysql3306/my.cnf --user=mysql &
+mysqladmin -S /data/mysql/mysql3306/var/mysql.sock shutdown
 
 #root无密码登录
-mysql -S /data/mysql/mysql3308/var/mysql.sock
+mysql -S /data/mysql/mysql3306/var/mysql.sock
 
 配置实例模板：
 
