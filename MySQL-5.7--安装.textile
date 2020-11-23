@@ -1,6 +1,6 @@
 yum install numactl libaio* -y
-groupadd mysql
-useradd -g mysql -s /sbin/nologin -d /data/mysql mysql
+
+groupadd mysql;useradd -g mysql -s /sbin/nologin -d /data/mysql mysql
 
 tar -xf mysql-5.7.20-linux-glibc2.12-x86_64.tar.gz -C /usr/local
 cd /usr/local
