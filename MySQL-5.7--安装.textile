@@ -13,7 +13,7 @@ chown -R mysql:mysql /data/mysql/mysql3306/
 cd /usr/local/mysql
 ./bin/mysqld --defaults-file=/etc/my.cnf --user=mysql --initialize-insecure    #root密码默认为空
 
-cp /etc/my.cnf  /data/mysql/mysql3308/
+cp /etc/my.cnf  /data/mysql/mysql3306/
 
 #启动和关闭mysql实例：
 echo PATH=$PATH:/usr/local/mysql/bin >>/etc/profile
